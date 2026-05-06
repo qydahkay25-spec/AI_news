@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>建筑 AI 每日新闻</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Daily Architecture + AI Intelligence</p>
+        <h1>建筑 AI 每日新闻</h1>
+      </div>
+      <button id="refreshButton" class="icon-button" title="立即刷新" aria-label="立即刷新">
+        <span aria-hidden="true">↻</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="briefing">
+        <div class="briefing-main">
+          <p id="statusText">正在获取今日新闻...</p>
+          <div class="meta-row">
+            <span id="updatedAt">更新时间：--</span>
+            <span id="totalCount">新闻数：--</span>
+          </div>
+        </div>
+        <div class="filters" aria-label="新闻筛选">
+          <button class="filter is-active" data-filter="all">全部</button>
+          <button class="filter" data-filter="建筑 + AI">建筑 + AI</button>
+          <button class="filter" data-filter="AI">AI</button>
+          <button class="filter" data-filter="hot">今日热点</button>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <aside class="topics-panel">
+          <div class="section-head">
+            <h2>每日热点</h2>
+            <span>Heat</span>
+          </div>
+          <div id="hotTopics" class="topic-list"></div>
+        </aside>
+
+        <section class="news-panel">
+          <div class="section-head">
+            <h2>按重要程度排序</h2>
+            <span id="activeFilterLabel">全部新闻</span>
+          </div>
+          <div id="newsList" class="news-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="newsTemplate">
+      <article class="news-card">
+        <a class="news-link" target="_blank" rel="noreferrer">
+          <div class="score"></div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span class="tier"></span>
+              <span class="source"></span>
+              <span class="date"></span>
+            </div>
+            <h3></h3>
+            <p></p>
+          </div>
+        </a>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
